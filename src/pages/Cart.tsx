@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ShoppingBag, ArrowLeft, Send, PhoneCall, Mail, ShieldCheck, CheckCircle2, AlertCircle } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { CartProvider, useCart } from '../context/CartContext';
 import { CartItemRow } from '../components/CartItem';
 import { formatCurrency } from '../utils/formatters';
 import { openWhatsAppCheckout } from '../utils/whatsapp';
 import { sendFormToEmailOrder } from '../utils/email';
 
-export const Cart: React.FC = () => {
+const CartContent: React.FC = () => {
   const {
     cartItems,
     clearCart,
@@ -79,12 +78,12 @@ export const Cart: React.FC = () => {
           {orderSuccess}
         </p>
         <div className="pt-4">
-          <Link
-            to="/shop"
+          <a
+            href="/shop"
             className="inline-flex items-center gap-2 px-8 py-3.5 bg-cyan-500 text-slate-950 font-extrabold text-sm rounded-xl shadow-glow-cyan"
           >
             Continue Shopping
-          </Link>
+          </a>
         </div>
       </div>
     );
@@ -120,12 +119,12 @@ export const Cart: React.FC = () => {
             <h3 className="text-xl font-bold text-white">Your cart is currently empty</h3>
             <p className="text-sm text-slate-400">Looks like you haven't added any tech items yet.</p>
           </div>
-          <Link
-            to="/shop"
+          <a
+            href="/shop"
             className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm rounded-xl shadow-glow-cyan transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Start Browsing Catalog
-          </Link>
+          </a>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -347,3 +346,13 @@ export const Cart: React.FC = () => {
     </div>
   );
 };
+
+export const Cart: React.FC = () => {
+  return (
+    <CartProvider>
+      <CartContent />
+    </CartProvider>
+  );
+};
+
+export default Cart;

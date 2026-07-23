@@ -1,12 +1,17 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
 import { ShoppingBag, Zap, Menu, X, Search, PhoneCall, Mail } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { CartProvider, useCart } from '../context/CartContext';
 
-export const Navbar: React.FC = () => {
+const NavbarContent: React.FC = () => {
   const { getCartCount, config, setCheckoutMode } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
+  const [currentPath, setCurrentPath] = useState('/');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setCurrentPath(window.location.pathname);
+    }
+  }, []);
 
   const cartCount = getCartCount();
 
@@ -19,8 +24,8 @@ export const Navbar: React.FC = () => {
   ];
 
   const isActive = (path: string) => {
-    if (path === '/' && location.pathname === '/') return true;
-    if (path !== '/' && location.pathname.startsWith(path)) return true;
+    if (path === '/' && currentPath === '/') return true;
+    if (path !== '/' && currentPath.startsWith(path)) return true;
     return false;
   };
 
@@ -69,21 +74,21 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2.5 group">
+          <a href="/" className="flex items-center space-x-2.5 group">
             <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 shadow-glow-cyan transition-transform group-hover:scale-105">
               <Zap className="w-5 h-5 text-slate-950 stroke-[2.5]" />
             </div>
             <span className="text-xl font-bold tracking-tight text-white">
               ELECTRO<span className="text-cyan-400">MART</span>
             </span>
-          </Link>
+          </a>
 
           {/* Desktop Nav Links */}
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
             {navLinks.map((link) => (
-              <Link
+              <a
                 key={link.path}
-                to={link.path}
+                href={link.path}
                 className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive(link.path)
                     ? 'text-cyan-400 bg-cyan-500/10 border border-cyan-500/20'
@@ -91,22 +96,22 @@ export const Navbar: React.FC = () => {
                 }`}
               >
                 {link.name}
-              </Link>
+              </a>
             ))}
           </nav>
 
           {/* Right Action Icons */}
           <div className="flex items-center space-x-3 sm:space-x-4">
-            <Link
-              to="/shop"
+            <a
+              href="/shop"
               className="p-2 text-slate-300 hover:text-cyan-400 hover:bg-slate-800/60 rounded-lg transition-colors"
               title="Search Catalog"
             >
               <Search className="w-5 h-5" />
-            </Link>
+            </a>
 
-            <Link
-              to="/cart"
+            <a
+              href="/cart"
               className="relative p-2 text-slate-200 hover:text-cyan-400 bg-slate-800/70 border border-slate-700/80 rounded-xl transition-all hover:border-cyan-500/40 flex items-center gap-2 group"
             >
               <ShoppingBag className="w-5 h-5 transition-transform group-hover:scale-110" />
@@ -116,7 +121,7 @@ export const Navbar: React.FC = () => {
                   {cartCount}
                 </span>
               )}
-            </Link>
+            </a>
 
             {/* Mobile menu button */}
             <button
@@ -134,9 +139,9 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-slate-800 bg-[#0B0F17]/95 px-4 pt-3 pb-6 space-y-2">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.path}
-              to={link.path}
+              href={link.path}
               onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2.5 rounded-lg text-base font-medium transition-colors ${
                 isActive(link.path)
@@ -145,7 +150,7 @@ export const Navbar: React.FC = () => {
               }`}
             >
               {link.name}
-            </Link>
+            </a>
           ))}
           <div className="pt-3 border-t border-slate-800 flex flex-col space-y-2">
             <span className="text-xs text-slate-400 font-semibold uppercase px-3">Checkout Mode</span>
@@ -183,3 +188,13 @@ export const Navbar: React.FC = () => {
     </header>
   );
 };
+
+export const Navbar: React.FC = () => {
+  return (
+    <CartProvider>
+      <NavbarContent />
+    </CartProvider>
+  );
+};
+
+export default Navbar;

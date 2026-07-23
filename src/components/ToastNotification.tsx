@@ -1,8 +1,8 @@
 import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { CartProvider, useCart } from '../context/CartContext';
 
-export const ToastNotification: React.FC = () => {
+const ToastContent: React.FC = () => {
   const { toastMessage } = useCart();
 
   if (!toastMessage) return null;
@@ -16,3 +16,13 @@ export const ToastNotification: React.FC = () => {
     </div>
   );
 };
+
+export const ToastNotification: React.FC = () => {
+  return (
+    <CartProvider>
+      <ToastContent />
+    </CartProvider>
+  );
+};
+
+export default ToastNotification;

@@ -1,15 +1,14 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Star, ShoppingCart, Eye, Check } from 'lucide-react';
 import type { Product } from '../types';
-import { useCart } from '../context/CartContext';
+import { CartProvider, useCart } from '../context/CartContext';
 import { formatCurrency, calculateDiscountPercent } from '../utils/formatters';
 
 interface ProductCardProps {
   product: Product;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+const ProductCardContent: React.FC<ProductCardProps> = ({ product }) => {
   const { addToCart, cartItems, config } = useCart();
 
   const discountPercent = product.originalPrice
@@ -45,13 +44,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Overlay Quick View Link */}
         <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
-          <Link
-            to={`/product/${product.id}`}
+          <a
+            href={`/product/${product.id}`}
             className="p-3 bg-slate-900/90 text-white hover:text-cyan-400 rounded-full border border-slate-700 shadow-lg transform -translate-y-2 group-hover:translate-y-0 transition-all duration-300"
             title="View Details"
           >
             <Eye className="w-5 h-5" />
-          </Link>
+          </a>
         </div>
       </div>
 
@@ -67,11 +66,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             </div>
           </div>
 
-          <Link to={`/product/${product.id}`}>
+          <a href={`/product/${product.id}`}>
             <h3 className="text-base font-bold text-slate-100 group-hover:text-cyan-300 transition-colors line-clamp-2 leading-snug">
               {product.name}
             </h3>
-          </Link>
+          </a>
         </div>
 
         {/* Price & Action */}
@@ -106,3 +105,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     </div>
   );
 };
+
+export const ProductCard: React.FC<ProductCardProps> = (props) => {
+  return (
+    <CartProvider>
+      <ProductCardContent {...props} />
+    </CartProvider>
+  );
+};
+
+export default ProductCard;

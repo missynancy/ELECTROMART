@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Zap, ShieldCheck, Truck, Headphones, Send, CreditCard, Lock } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -52,14 +51,14 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
-            <Link to="/" className="flex items-center space-x-2.5">
+            <a href="/" className="flex items-center space-x-2.5">
               <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600">
                 <Zap className="w-5 h-5 text-slate-950 stroke-[2.5]" />
               </div>
               <span className="text-xl font-bold tracking-tight text-white">
                 ELECTRO<span className="text-cyan-400">MART</span>
               </span>
-            </Link>
+            </a>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               Electromart is your destination for next-generation consumer electronics, flagship smartphones, gaming hardware, and studio audio equipment.
             </p>
@@ -84,11 +83,11 @@ export const Footer: React.FC = () => {
           <div>
             <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Shop Categories</h4>
             <ul className="space-y-2.5 text-sm">
-              <li><Link to="/shop?cat=smartphones" className="hover:text-cyan-400 transition-colors">Smartphones</Link></li>
-              <li><Link to="/shop?cat=laptops" className="hover:text-cyan-400 transition-colors">Laptops & PC</Link></li>
-              <li><Link to="/shop?cat=audio" className="hover:text-cyan-400 transition-colors">Headphones & Audio</Link></li>
-              <li><Link to="/shop?cat=wearables" className="hover:text-cyan-400 transition-colors">Smartwatches</Link></li>
-              <li><Link to="/shop?cat=gaming" className="hover:text-cyan-400 transition-colors">Gaming Gear</Link></li>
+              <li><a href="/shop?cat=smartphones" className="hover:text-cyan-400 transition-colors">Smartphones</a></li>
+              <li><a href="/shop?cat=laptops" className="hover:text-cyan-400 transition-colors">Laptops & PC</a></li>
+              <li><a href="/shop?cat=audio" className="hover:text-cyan-400 transition-colors">Headphones & Audio</a></li>
+              <li><a href="/shop?cat=wearables" className="hover:text-cyan-400 transition-colors">Smartwatches</a></li>
+              <li><a href="/shop?cat=gaming" className="hover:text-cyan-400 transition-colors">Gaming Gear</a></li>
             </ul>
           </div>
 
@@ -96,11 +95,11 @@ export const Footer: React.FC = () => {
           <div>
             <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Navigation</h4>
             <ul className="space-y-2.5 text-sm">
-              <li><Link to="/" className="hover:text-cyan-400 transition-colors">Home Page</Link></li>
-              <li><Link to="/shop" className="hover:text-cyan-400 transition-colors">All Products</Link></li>
-              <li><Link to="/about" className="hover:text-cyan-400 transition-colors">About Electromart</Link></li>
-              <li><Link to="/faq" className="hover:text-cyan-400 transition-colors">Help & FAQ</Link></li>
-              <li><Link to="/contact" className="hover:text-cyan-400 transition-colors">Contact Support</Link></li>
+              <li><a href="/" className="hover:text-cyan-400 transition-colors">Home Page</a></li>
+              <li><a href="/shop" className="hover:text-cyan-400 transition-colors">All Products</a></li>
+              <li><a href="/about" className="hover:text-cyan-400 transition-colors">About Electromart</a></li>
+              <li><a href="/faq" className="hover:text-cyan-400 transition-colors">Help & FAQ</a></li>
+              <li><a href="/contact" className="hover:text-cyan-400 transition-colors">Contact Support</a></li>
             </ul>
           </div>
 
@@ -128,12 +127,14 @@ export const Footer: React.FC = () => {
         <div className="border-t border-slate-800/80 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
           <p>© {new Date().getFullYear()} Electromart. All rights reserved.</p>
           <div className="flex space-x-4 mt-2 sm:mt-0">
-            <Link to="/faq" className="hover:text-slate-400">Privacy Policy</Link>
-            <Link to="/faq" className="hover:text-slate-400">Terms of Service</Link>
-            <Link to="/contact" className="hover:text-slate-400">Store Locator</Link>
+            <a href="/faq" className="hover:text-slate-400">Privacy Policy</a>
+            <a href="/faq" className="hover:text-slate-400">Terms of Service</a>
+            <a href="/contact" className="hover:text-slate-400">Store Locator</a>
           </div>
         </div>
       </div>
     </footer>
   );
 };
+
+export default Footer;

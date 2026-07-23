@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import type { CartItem as CartItemType } from '../types';
 import { useCart } from '../context/CartContext';
@@ -19,22 +18,22 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item }) => {
     <div className="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-800 transition-all hover:border-slate-700">
       {/* Product Image & Info */}
       <div className="flex items-center space-x-4 w-full sm:w-auto">
-        <Link to={`/product/${product.id}`} className="shrink-0">
+        <a href={`/product/${product.id}`} className="shrink-0">
           <img
             src={product.image}
             alt={product.name}
             className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl bg-slate-900 border border-slate-800 p-1"
           />
-        </Link>
+        </a>
         <div className="flex-1 min-w-0">
           <span className="text-[11px] font-bold text-cyan-400 uppercase tracking-wider">
             {product.category}
           </span>
-          <Link to={`/product/${product.id}`}>
+          <a href={`/product/${product.id}`}>
             <h4 className="text-sm sm:text-base font-bold text-white hover:text-cyan-300 transition-colors line-clamp-1">
               {product.name}
             </h4>
-          </Link>
+          </a>
           <p className="text-xs text-slate-400 mt-1">
             Unit Price: {formatCurrency(product.price, config.currencyCode, config.currencySymbol)}
           </p>

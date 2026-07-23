@@ -20,6 +20,7 @@ interface CartContextType {
 
 const CART_STORAGE_KEY = 'electromart_cart_items';
 const CUSTOMER_STORAGE_KEY = 'electromart_customer_info';
+const CART_EVENT_NAME = 'electromart_cart_updated';
 
 const defaultCustomer: CustomerDetails = {
   name: '',
@@ -35,41 +36,79 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     try {
-      const saved = localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
+      if (typeof window !== 'undefined') {
+        const saved = localStorage.getItem(CART_STORAGE_KEY);
+        return saved ? JSON.parse(saved) : [];
+      }
     } catch {
-      return [];
+      // ignore SSR
     }
+    return [];
   });
 
   const [config, setConfigState] = useState<AppConfig>(getAppConfig);
 
   const [customerDetails, setCustomerDetails] = useState<CustomerDetails>(() => {
     try {
-      const saved = localStorage.getItem(CUSTOMER_STORAGE_KEY);
-      return saved ? { ...defaultCustomer, ...JSON.parse(saved) } : defaultCustomer;
+      if (typeof window !== 'undefined') {
+        const saved = localStorage.getItem(CUSTOMER_STORAGE_KEY);
+        return saved ? { ...defaultCustomer, ...JSON.parse(saved) } : defaultCustomer;
+      }
     } catch {
-      return defaultCustomer;
+      // ignore SSR
     }
+    return defaultCustomer;
   });
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  // Sync to localStorage and broadcast custom event
   useEffect(() => {
     try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+        window.dispatchEvent(new Event(CART_EVENT_NAME));
+      }
     } catch (e) {
       console.error('Error saving cart to localStorage', e);
     }
   }, [cartItems]);
 
+  // Sync customer details
   useEffect(() => {
     try {
-      localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(customerDetails));
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(customerDetails));
+      }
     } catch (e) {
       console.error('Error saving customer info to localStorage', e);
     }
   }, [customerDetails]);
+
+  // Listen for storage / custom sync events across islands
+  useEffect(() => {
+    const syncCartFromStorage = () => {
+      try {
+        if (typeof window !== 'undefined') {
+          const saved = localStorage.getItem(CART_STORAGE_KEY);
+          if (saved) {
+            setCartItems(JSON.parse(saved));
+          }
+        }
+      } catch (e) {
+        console.error('Error syncing cart from storage', e);
+      }
+    };
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener(CART_EVENT_NAME, syncCartFromStorage);
+      window.addEventListener('storage', syncCartFromStorage);
+      return () => {
+        window.removeEventListener(CART_EVENT_NAME, syncCartFromStorage);
+        window.removeEventListener('storage', syncCartFromStorage);
+      };
+    }
+  }, []);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
